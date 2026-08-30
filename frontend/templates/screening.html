@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screening — AI Resume Screening System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand"><span class="mark"></span> ScreenDesk</div>
+    <div class="nav-links">
+      <a href="/">Overview</a>
+      <a href="/screening">Start Screening</a>
+    </div>
+  </nav>
+
+  <div class="section" style="padding-top: 48px;">
+    <span class="badge"><span class="dot"></span> Step 1 of 2</span>
+    <h1 class="section-heading" style="margin-top:18px; font-size: 2rem;">Set up the screening</h1>
+    <p class="section-sub">Paste the job description, then upload one or more PDF resumes to compare against it.</p>
+
+    <div id="alertBox"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <label class="field-label" for="jobDescription">Job Description</label>
+        <textarea id="jobDescription" placeholder="e.g. Python Developer with experience in Python, Flask, SQL, Pandas, NumPy, Machine Learning and Scikit-learn."></textarea>
+        <span class="field-hint">Skills mentioned here become the required-skill checklist for every candidate.</span>
+      </div>
+
+      <div class="card">
+        <label class="field-label">Resumes (PDF)</label>
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">⇧</div>
+          <p>Drag & drop PDF resumes here, or click to browse</p>
+          <p class="dz-sub">Multiple files supported · PDF only · 20MB total max</p>
+        </div>
+        <input type="file" id="fileInput" accept="application/pdf" multiple hidden>
+        <div class="file-list" id="fileList"></div>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px; display:flex; align-items:center; gap: 16px;">
+      <button class="btn btn-primary" id="analyzeBtn">Analyze Candidates</button>
+      <span id="loadingIndicator" style="display:none;" class="loading-row"><span class="spinner"></span> Running NLP pipeline — extracting, cleaning, scoring…</span>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

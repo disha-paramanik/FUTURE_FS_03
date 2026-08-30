@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Screening & Candidate Ranking System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-brand"><span class="mark"></span> ScreenDesk</div>
+    <div class="nav-links">
+      <a href="/">Overview</a>
+      <a href="/screening">Start Screening</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="badge"><span class="dot"></span> Machine Learning / NLP</span>
+    <h1>Screen resumes the way a<br>reader would<span class="accent-word">.</span> Score them the way<br>a model can<span class="accent-word">.</span></h1>
+    <p class="lede">
+      Paste a job description, upload PDF resumes, and get an explainable,
+      skill-aware match score for every candidate — built on TF-IDF text
+      similarity and dictionary-based skill extraction, not guesswork.
+    </p>
+    <a href="/screening" class="btn btn-primary">Start Screening →</a>
+
+    <div class="pipeline">
+      <div class="pipeline-step"><span class="step-index">01</span><span class="step-label">Extract Text</span></div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="step-index">02</span><span class="step-label">Clean & Tokenize</span></div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="step-index">03</span><span class="step-label">Extract Skills</span></div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="step-index">04</span><span class="step-label">TF-IDF + Cosine</span></div>
+      <div class="pipeline-connector"></div>
+      <div class="pipeline-step"><span class="step-index">05</span><span class="step-label">Score & Rank</span></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2 class="section-heading">What it actually does</h2>
+    <p class="section-sub">A transparent screening pipeline — every number on the results page traces back to one of these steps.</p>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="icon">Aa</div>
+        <h3>Text Cleaning & Parsing</h3>
+        <p>PDF resumes are parsed with pdfplumber/PyPDF2, then lowercased, denoised, tokenized, and lemmatized with NLTK.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">%</div>
+        <h3>Skill Extraction & Matching</h3>
+        <p>A configurable skill dictionary is matched against both the resume and job description to find overlap and gaps.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">Σ</div>
+        <h3>TF-IDF Similarity</h3>
+        <p>Scikit-learn's TF-IDF vectorizer and cosine similarity measure overall textual closeness beyond exact keywords.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">#</div>
+        <h3>Explainable Scoring</h3>
+        <p>Final score = weighted blend of skill match % and text similarity %. The exact weights are shown on every candidate.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">≡</div>
+        <h3>Ranking</h3>
+        <p>Multiple resumes are ranked automatically by calculated score — never shuffled or randomly ordered.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon">✕</div>
+        <h3>Skill Gap Detection</h3>
+        <p>Each candidate shows exactly which required skills are missing, so the gap is visible, not just the score.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Future Interns · Machine Learning Internship · Task 3 — Resume Screening System.<br>
+    Built for learning and portfolio purposes; not a production hiring-decision tool.
+  </div>
+
+</body>
+</html>

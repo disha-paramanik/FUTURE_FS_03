@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Results — ScreenDesk
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}"
+  >
+
+</head>
+
+<body>
+
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="nav">
+
+    <div class="nav-brand">
+
+      <span class="mark"></span>
+
+      ScreenDesk
+
+    </div>
+
+
+    <div class="nav-links">
+
+      <a href="/">
+        Overview
+      </a>
+
+      <a href="/screening">
+        New Screening
+      </a>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ================= RESULTS ================= -->
+
+  <main class="section results-section">
+
+    <span class="badge">
+
+      <span class="dot"></span>
+
+      Step 2 of 2
+
+    </span>
+
+
+    <h1 class="section-heading page-title">
+
+      Screening results
+
+    </h1>
+
+
+    <p class="section-sub">
+
+      Ranked by calculated final score —
+      a weighted blend of skill match
+      and text similarity.
+
+    </p>
+
+
+    <!-- WARNINGS -->
+
+    <div id="warningsBox"></div>
+
+
+    <!-- SUMMARY STATS -->
+
+    <div
+      class="grid-3 summary-grid"
+      id="summaryStats"
+    >
+
+      <!-- JavaScript will populate this -->
+
+    </div>
+
+
+    <!-- ================= RESULTS TABLE ================= -->
+
+    <div class="table-wrap">
+
+      <table class="rank-table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Rank
+            </th>
+
+            <th>
+              Candidate
+            </th>
+
+            <th>
+              Match Score
+            </th>
+
+            <th>
+              Recommendation
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody id="rankTableBody">
+
+          <!-- JavaScript will populate results -->
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div
+      id="emptyState"
+      class="empty-state"
+      style="display:none;"
+    >
+
+      No results yet.
+
+      <a href="/screening">
+
+        Run a screening
+
+      </a>
+
+      first.
+
+    </div>
+
+  </main>
+
+
+  <!-- ================= MODAL ================= -->
+
+  <div
+    class="modal-overlay hidden"
+    id="detailModal"
+  >
+
+    <div class="modal">
+
+      <button
+        class="modal-close"
+        id="closeModal"
+      >
+
+        ×
+
+      </button>
+
+
+      <div id="modalContent">
+
+        <!-- JavaScript will populate candidate details -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= JAVASCRIPT ================= -->
+
+  <script
+    src="{{ url_for('static', filename='js/script.js') }}"
+  ></script>
+
+</body>
+
+</html>
